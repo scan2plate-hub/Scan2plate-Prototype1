@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-biz="restaurant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scan2Plate homepage design preview</title>
+  <meta name="claude:search" content="A design preview of a new Scan2Plate homepage, not the official website. Scrolling plays a story of one restaurant order, hotel stay or lab sample, followed by a live table board to tap, a price calculator and questions. Bold orange, blue and green with paper bills.">
+  <meta name="description" content="Run orders, rooms or lab samples and the bill at the end. Scan2Plate is ₹499 a month for each business, GST included.">
+  <!-- Design prototype: remove this line when the page goes live. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f7931e">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/board.css">
+  <link rel="stylesheet" href="css/preview.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<p class="pv-bar">Design preview prepared for Scan2Plate. This is not the official website, which is at <a href="https://scan2plate.com/">scan2plate.com</a>.</p>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="pv-brand"><a class="mark" href="#main" aria-label="Scan2Plate home">Scan<b>2</b>Plate</a><small>Design preview</small></div>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-far" href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a class="nav-far" href="#faq">Questions</a>
+      <a href="https://scan2plate.com/admin-login.html">Log in</a>
+      <a class="btn btn-small nav-far" href="#demo">Book a demo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. Hero -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <div class="switch" role="group" aria-label="Choose your business">
+          <button type="button" data-set="restaurant" aria-pressed="true">Restaurant</button>
+          <button type="button" data-set="hotel" aria-pressed="false">Hotel</button>
+          <button type="button" data-set="laboratory" aria-pressed="false">Lab</button>
+        </div>
+
+        <h1>
+          <span data-for="restaurant">From table scan to final bill.</span>
+          <span data-for="hotel">From check-in to check-out.</span>
+          <span data-for="laboratory">From sample to signed report.</span>
+        </h1>
+
+        <p class="lead" data-for="restaurant">Guests order from the QR code on their table. The kitchen sees it at once, the bill adds itself up, and you see the day's sales.</p>
+        <p class="lead" data-for="hotel">Take the booking, hand over the room and bill the stay. Housekeeping has its own board, so clean rooms go back on sale.</p>
+        <p class="lead" data-for="laboratory">Register the patient, track the sample, approve the result and issue a report anyone can check with a QR code.</p>
+
+        <p class="price"><strong>₹499</strong> <span>a month for each business,<br>GST included</span></p>
+
+        <div class="actions">
+          <a class="btn" href="https://scan2plate.com/my-businesses.html">Get started</a>
+          <a class="btn btn-line" href="#demo">Book a free demo</a>
+        </div>
+      </div>
+
+      <div class="scene" role="img" aria-label="Illustration with sample data: a phone screen beside a printed bill">
+        <div class="phone" aria-hidden="true">
+          <div class="screen" data-for="restaurant">
+            <p class="scr-top">Table 7 <span>Menu</span></p>
+            <ul class="menu">
+              <li><i class="veg"></i><span>Paneer tikka<small>₹260</small></span><b>1</b></li>
+              <li><i class="veg"></i><span>Butter naan<small>₹40</small></span><b>2</b></li>
+              <li><i class="veg"></i><span>Dal makhani<small>₹240</small></span><b>1</b></li>
+              <li><i class="veg"></i><span>Sweet lassi<small>₹60</small></span><b>2</b></li>
+            </ul>
+            <p class="scr-btn">Place order <span>₹700</span></p>
+          </div>
+          <div class="screen" data-for="hotel">
+            <p class="scr-top">Rooms <span>Today</span></p>
+            <ul class="menu">
+              <li><span>Room 201<small>Occupied</small></span><b class="st busy"></b></li>
+              <li><span>Room 202<small>Vacant</small></span><b class="st free"></b></li>
+              <li><span>Room 203<small>Housekeeping</small></span><b class="st wait"></b></li>
+              <li><span>Room 204<small>Checking out</small></span><b class="st busy"></b></li>
+            </ul>
+            <p class="scr-btn">Check out 204 <span>₹5,145</span></p>
+          </div>
+          <div class="screen" data-for="laboratory">
+            <p class="scr-top">Samples <span>Today</span></p>
+            <ul class="menu">
+              <li><span>L-2039<small>Delivered</small></span><b class="st free"></b></li>
+              <li><span>L-2040<small>Ready to approve</small></span><b class="st wait"></b></li>
+              <li><span>L-2041<small>Processing</small></span><b class="st wait"></b></li>
+              <li><span>L-2042<small>Collected</small></span><b class="st busy"></b></li>
+            </ul>
+            <p class="scr-btn">Approve L-2040</p>
+          </div>
+        </div>
+
+        <div class="printer" aria-hidden="true">
+          <div class="slot"></div>
+          <div class="feed">
+            <div class="drop" id="heroBill"><div class="bill">
+              <div data-for="restaurant">
+                <p class="bill-name">Your Restaurant</p>
+                <p class="bill-meta"><span>Bill 1042</span><span>Table 7</span></p>
+                <ul class="rows">
+                  <li><span>Paneer tikka</span><span>260.00</span></li>
+                  <li><span>Butter naan ×2</span><span>80.00</span></li>
+                  <li><span>Dal makhani</span><span>240.00</span></li>
+                  <li><span>Sweet lassi ×2</span><span>120.00</span></li>
+                </ul>
+                <ul class="rows rule"><li><span>GST 5%</span><span>35.00</span></li></ul>
+                <p class="total"><span>Total</span><span>₹735</span></p>
+                <p class="bill-end">Thank you, come again</p>
+              </div>
+              <div data-for="hotel">
+                <p class="bill-name">Your Hotel</p>
+                <p class="bill-meta"><span>Folio 318</span><span>Room 204</span></p>
+                <ul class="rows">
+                  <li><span>Room, night 1</span><span>2,200.00</span></li>
+                  <li><span>Room, night 2</span><span>2,200.00</span></li>
+                  <li><span>Extra bed</span><span>500.00</span></li>
+                </ul>
+                <ul class="rows rule"><li><span>GST 5%</span><span>245.00</span></li></ul>
+                <p class="total"><span>Total</span><span>₹5,145</span></p>
+                <p class="bill-end">Have a safe journey</p>
+              </div>
+              <div data-for="laboratory">
+                <p class="bill-name">Your Laboratory</p>
+                <p class="bill-meta"><span>Bill 877</span><span>L-2040</span></p>
+                <ul class="rows">
+                  <li><span>Blood count</span><span>300.00</span></li>
+                  <li><span>Lipid profile</span><span>600.00</span></li>
+                </ul>
+                <ul class="rows rule"><li><span>Tests</span><span>2</span></li></ul>
+                <p class="total"><span>Total</span><span>₹900</span></p>
+                <p class="bill-end">Report ready today</p>
+              </div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. The story. Each .story is pinned while you scroll; js/main.js moves it along.
+       data-at / data-off = the point in a scene (0 to 1) when something appears / goes. -->
+  <section class="how" id="how">
+    <div class="wrap how-head">
+      <h2>
+        <span data-for="restaurant">Follow one order through the evening</span>
+        <span data-for="hotel">Follow one guest through their stay</span>
+        <span data-for="laboratory">Follow one sample through the lab</span>
+      </h2>
+    </div>
+
+    <!-- Restaurant -->
+    <div class="story" data-for="restaurant"><div class="stage">
+      <article class="act" data-sky="#f7931e" data-t0="1242" data-t1="1243">
+        <div class="cap"><p class="when">8:42 pm</p><h3>Table 7 is hungry</h3><p>They scan the code on the table. Your menu opens in the phone browser, and the order already knows where it came from.</p></div>
+        <div class="vis v-phone" role="img" aria-label="A phone scans the table QR code, then fills an order for ₹700">
+          <div class="phone"><div class="screen">
+            <div class="cam" data-off=".26"><img src="assets/qr.svg" alt=""><i class="beam"></i><p>Table 7</p></div>
+            <p class="scr-top">Table 7 <span>Menu</span></p>
+            <ul class="menu">
+              <li class="pop" data-at=".34"><i class="veg"></i><span>Paneer tikka<small>₹260</small></span><b>1</b></li>
+              <li class="pop" data-at=".44"><i class="veg"></i><span>Butter naan<small>₹40</small></span><b>2</b></li>
+              <li class="pop" data-at=".54"><i class="veg"></i><span>Dal makhani<small>₹240</small></span><b>1</b></li>
+              <li class="pop" data-at=".64"><i class="veg"></i><span>Sweet lassi<small>₹60</small></span><b>2</b></li>
+            </ul>
+            <p class="scr-btn press" data-at=".8"><span class="a">Place order</span><span class="b">Order placed</span><span data-count="700" data-a=".32" data-b=".68">₹700</span></p>
+          </div></div>
+        </div>
+      </article>
+      <article class="act" data-sky="#ee6a33" data-t0="1243" data-t1="1262">
+        <div class="cap"><p class="when">8:43 pm</p><h3>The kitchen is already on it</h3><p>The ticket lands on the kitchen display straight away. No one carries a slip or reads handwriting.</p></div>
+        <div class="vis v-ticket" role="img" aria-label="A kitchen ticket hangs on the rail while its four items are ticked off">
+          <div class="rail"></div>
+          <div class="ticket paper"><i class="clip"></i>
+            <p class="bill-meta"><span>KOT 118</span><span>Table 7</span></p>
+            <ul class="kot"><li class="strike" data-at=".32"><b>1</b> <span>Paneer tikka</span></li><li class="strike" data-at=".44"><b>2</b> <span>Butter naan</span></li><li class="strike" data-at=".56"><b>1</b> <span>Dal makhani</span></li><li class="strike" data-at=".66"><b>2</b> <span>Sweet lassi</span></li></ul>
+            <p class="chips live"><span data-at="0" data-off=".24">New</span><span data-at=".24" data-off=".76">Preparing</span><span data-at=".76">Served</span></p>
+          </div>
+        </div>
+      </article>
+      <article class="act" data-sky="#5a2242" data-dark data-t0="1286" data-t1="1290">
+        <div class="cap"><p class="when">9:26 pm</p><h3>“Bill, please”</h3><p>It's already added up, with GST worked out. The counter checks it and takes the payment.</p></div>
+        <div class="vis v-bill" role="img" aria-label="The bill for table 7 prints out: ₹735, stamped paid">
+          <div class="slot"></div><div class="feed"><div class="bill">
+            <p class="bill-meta"><span>Bill 1042</span><span>Table 7</span></p>
+            <ul class="rows"><li><span>Paneer tikka</span><span>260.00</span></li><li><span>Butter naan ×2</span><span>80.00</span></li><li><span>Dal makhani</span><span>240.00</span></li><li><span>Sweet lassi ×2</span><span>120.00</span></li></ul>
+            <ul class="rows rule"><li><span>CGST 2.5%</span><span>17.50</span></li><li><span>SGST 2.5%</span><span>17.50</span></li></ul>
+            <p class="total huge"><span>Total</span><span data-count="735" data-a=".3" data-b=".62">₹735</span></p>
+          </div></div><b class="stamped" data-at=".74">Paid</b>
+        </div>
+      </article>
+      <article class="act" data-sky="#17182f" data-dark data-t0="1380" data-t1="1410">
+        <div class="cap"><p class="when">11:30 pm</p><h3>Table 7 was one of 64 bills</h3><p>Sales, bills and stock are in your reports before the shutters come down, wherever you are.</p></div>
+        <div class="vis v-day" role="img" aria-label="The day's sales chart grows to ₹48,250, busiest at 8 pm">
+          <div class="paper report">
+            <p class="big" data-count="48250" data-a=".08" data-b=".66">₹48,250</p>
+            <p><span data-count="64" data-a=".08" data-b=".66" data-pre="">64</span> bills today</p>
+            <div class="bars"><i style="--h:34%;--d:.08"></i><i style="--h:62%;--d:.13"></i><i style="--h:40%;--d:.18"></i><i style="--h:16%;--d:.23"></i><i style="--h:22%;--d:.28"></i><i style="--h:48%;--d:.33"></i><i style="--h:86%;--d:.38"></i><i class="hot" style="--h:100%;--d:.43"></i><i style="--h:70%;--d:.48"></i><i style="--h:30%;--d:.53"></i></div>
+            <p class="axis"><span>1 pm</span><span>8 pm</span><span>10 pm</span></p>
+            <ul class="rows rule"><li class="pop" data-at=".74"><span>Low stock</span><span>3 items</span></li></ul>
+          </div>
+        </div>
+      </article>
+    </div></div>
+
+    <!-- Hotel -->
+    <div class="story" data-for="hotel"><div class="stage">
+      <article class="act" data-sky="#86c1f2" data-day="Mon" data-t0="670" data-t1="674">
+        <div class="cap"><p class="when">Mon 11:10 am</p><h3>The phone rings</h3><p>Reception books room 204 for the weekend. The guest, the room and the dates are set before anyone arrives.</p></div>
+        <div class="vis v-cal" role="img" aria-label="A booking for room 204 fills Friday and Saturday night on the calendar">
+          <div class="paper report">
+            <p class="big">Bookings</p>
+            <div class="cal"><span></span><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b>
+              <span>203</span><i class="book" style="grid-column:2/5"></i>
+              <span>204</span><i class="book new" data-at=".28" style="grid-column:6/9">New guest</i>
+              <span>205</span><i class="book" style="grid-column:4/7"></i></div>
+            <ul class="rows rule"><li class="pop" data-at=".44"><span>Arrives</span><span>Friday</span></li><li class="pop" data-at=".52"><span>Leaves</span><span>Sunday</span></li><li class="pop" data-at=".6"><span>Extra bed</span><span>Yes</span></li></ul>
+          </div><b class="stamped" data-at=".76">Booked</b>
+        </div>
+      </article>
+      <article class="act" data-sky="#ffc95e" data-day="Fri" data-t0="845" data-t1="850">
+        <div class="cap"><p class="when">Fri 2:05 pm</p><h3>“Welcome. You're in 204.”</h3><p>Record the guest, hand over the key, and the room board changes for everyone on shift.</p></div>
+        <div class="vis v-key" role="img" aria-label="Room 204 changes from vacant to occupied on the room board">
+          <div class="tag"><i></i>204</div>
+          <ul class="rooms paper"><li class="busy">201</li><li>202</li><li class="wait">203</li><li class="turn" data-at=".42">204</li><li>301</li><li class="busy">302</li><li class="busy">303</li><li>304</li></ul>
+          <p class="key"><span>Vacant</span><span class="busy">Occupied</span><span class="wait">Cleaning</span></p>
+        </div>
+      </article>
+      <article class="act" data-sky="#f4936f" data-day="Sun" data-t0="640" data-t1="645">
+        <div class="cap"><p class="when">Sun 10:40 am</p><h3>Bags packed, bill ready</h3><p>Nights and extras are together on one folio, with GST worked out.</p></div>
+        <div class="vis v-bill" role="img" aria-label="The folio for room 204 prints out: ₹5,145, stamped paid">
+          <div class="slot"></div><div class="feed"><div class="bill">
+            <p class="bill-meta"><span>Folio 318</span><span>Room 204</span></p>
+            <ul class="rows"><li><span>Room, night 1</span><span>2,200.00</span></li><li><span>Room, night 2</span><span>2,200.00</span></li><li><span>Extra bed</span><span>500.00</span></li></ul>
+            <ul class="rows rule"><li><span>CGST 2.5%</span><span>122.50</span></li><li><span>SGST 2.5%</span><span>122.50</span></li></ul>
+            <p class="total huge"><span>Total</span><span data-count="5145" data-a=".3" data-b=".62">₹5,145</span></p>
+          </div></div><b class="stamped" data-at=".74">Paid</b>
+        </div>
+      </article>
+      <article class="act" data-sky="#16213f" data-dark data-day="Sun" data-t0="1405" data-t1="1435">
+        <div class="cap"><p class="when">Sun 11:55 pm</p><h3>204 is ready for the next guest</h3><p>Housekeeping marked it clean on its own board. The night audit closes the day.</p></div>
+        <div class="vis v-hotel" role="img" aria-label="Eighteen of twenty-four hotel windows light up; room 204 is clean and vacant">
+          <p class="big"><span data-count="18" data-a=".08" data-b=".66" data-pre="">18</span> of 24</p><p>rooms occupied tonight</p>
+          <div class="facade" data-windows></div>
+          <p class="pop door" data-at=".76">204: clean, back on sale</p>
+        </div>
+      </article>
+    </div></div>
+
+    <!-- Laboratory -->
+    <div class="story" data-for="laboratory"><div class="stage">
+      <article class="act" data-sky="#79d3a4" data-t0="495" data-t1="500">
+        <div class="cap"><p class="when">8:15 am</p><h3>First patient of the day</h3><p>Register them, pick tests from your own catalogue and bill them at the same desk.</p></div>
+        <div class="vis v-cal" role="img" aria-label="Two tests are added for sample L-2040, ₹900 in total">
+          <div class="paper report">
+            <p class="big">L-2040</p><p>Sample patient</p>
+            <ul class="tests"><li class="pop" data-at=".24"><span>Blood count</span><span>₹300</span></li><li class="pop" data-at=".4"><span>Lipid profile</span><span>₹600</span></li></ul>
+            <p class="total huge"><span>Total</span><span data-count="900" data-a=".24" data-b=".56">₹900</span></p>
+          </div><b class="stamped" data-at=".74">Billed</b>
+        </div>
+      </article>
+      <article class="act" data-sky="#ffd769" data-t0="505" data-t1="690">
+        <div class="cap"><p class="when">8:25 am</p><h3>Everyone knows where the tube is</h3><p>Anyone at the desk can see where the sample is, without walking to the back to ask.</p></div>
+        <div class="vis v-tube" role="img" aria-label="A sample tube fills while its status moves from collected to ready">
+          <div class="tube"><i></i><b>L-2040</b></div>
+          <ul class="track"><li data-at=".08">Collected</li><li data-at=".36">Processing</li><li data-at=".7">Ready</li><li data-at="2">Delivered</li></ul>
+        </div>
+      </article>
+      <article class="act" data-sky="#8ad3ea" data-t0="770" data-t1="775">
+        <div class="cap"><p class="when">12:50 pm</p><h3>Checked, then checked again</h3><p>You set the reference ranges. Each result is entered, verified and approved before the report goes out.</p></div>
+        <div class="vis v-cal" role="img" aria-label="Three results are placed on their reference ranges, then approved">
+          <div class="paper report">
+            <p class="big">Results</p>
+            <ul class="range"><li><span>Haemoglobin</span><span>13.8</span><i style="--to:56%;--d:.1"></i></li><li><span>Platelets</span><span>2.4</span><i style="--to:42%;--d:.24"></i></li><li><span>Cholesterol</span><span>172</span><i style="--to:64%;--d:.38"></i></li></ul>
+            <p class="chips live"><span data-at="0" data-off=".56">Entered</span><span data-at=".56" data-off=".76">Verified</span><span data-at=".76">Approved</span></p>
+          </div><b class="stamped" data-at=".78">Approved</b>
+        </div>
+      </article>
+      <article class="act" data-sky="#0f4a3c" data-dark data-t0="785" data-t1="790">
+        <div class="cap"><p class="when">1:05 pm</p><h3>A report the doctor can trust</h3><p>It's signed and carries a QR code, so anyone can confirm it really came from you.</p></div>
+        <div class="vis v-cal" role="img" aria-label="The report's QR code is scanned and confirmed">
+          <div class="paper report center">
+            <p class="big">Report L-2040</p>
+            <div class="scan"><img src="assets/qr.svg" alt=""><i class="beam"></i></div>
+            <p class="ok pop" data-at=".62">This report is genuine</p>
+          </div>
+        </div>
+      </article>
+    </div></div>
+  </section>
+
+  <!-- 3. The counter screen. Swap each .board for a real screenshot when available. -->
+  <section class="counter" id="counter">
+    <div class="wrap counter-in">
+      <div class="counter-copy">
+        <h2>
+          <span data-for="restaurant">That was one table. This is the whole room.</span>
+          <span data-for="hotel">That was one room. This is the whole hotel.</span>
+          <span data-for="laboratory">That was one sample. This is the whole lab.</span>
+        </h2>
+        <div data-for="restaurant">
+          <p>Every table and its open bill, side by side.</p>
+          <ul class="ticks"><li>POS and GST billing</li><li>QR menu and table ordering</li><li>Kitchen display and KOT</li><li>Inventory and sales reports</li></ul>
+          <p>Works in any browser, with a <a href="https://scan2plate.com/download">Windows and Android billing app</a> for restaurants.</p>
+        </div>
+        <div data-for="hotel">
+          <p>Every room and its folio, side by side.</p>
+          <ul class="ticks"><li>Bookings and reservations</li><li>Check-in and check-out</li><li>Guest records and room billing</li><li>Housekeeping board and night audit</li></ul>
+          <p>Works in the browser on a computer, tablet or phone.</p>
+        </div>
+        <div data-for="laboratory">
+          <p>Every sample and its results, side by side.</p>
+          <ul class="ticks"><li>Patient registration and billing</li><li>Your own test catalogue</li><li>Result entry, verification and approval</li><li>Signed reports with a QR check</li></ul>
+          <p>Works in the browser on a computer, tablet or phone.</p>
+        </div>
+      </div>
+
+      <figure class="board-wrap">
+        <div class="board" data-for="restaurant" role="img" aria-label="Sample restaurant screen with twelve tables and the open bill for table 7">
+          <div class="tiles">
+            <p class="t free">T1<small>Free</small></p><p class="t busy">T2<small>₹420</small></p><p class="t busy">T3<small>₹1,180</small></p><p class="t free">T4<small>Free</small></p>
+            <p class="t wait">T5<small>Preparing</small></p><p class="t free">T6<small>Free</small></p><p class="t busy now">T7<small>₹735</small></p><p class="t free">T8<small>Free</small></p>
+            <p class="t busy">T9<small>₹260</small></p><p class="t busy">T10<small>₹890</small></p><p class="t free">T11<small>Free</small></p><p class="t wait">T12<small>Preparing</small></p>
+          </div>
+          <div class="side"><p class="side-h">Table 7</p><ul class="rows"><li><span>Paneer tikka</span><span>260</span></li><li><span>Butter naan ×2</span><span>80</span></li><li><span>Dal makhani</span><span>240</span></li><li><span>Sweet lassi ×2</span><span>120</span></li><li><span>GST</span><span>35</span></li></ul><p class="total"><span>Total</span><span>₹735</span></p></div>
+        </div>
+        <div class="board" data-for="hotel" role="img" aria-label="Sample hotel screen with twelve rooms and the open folio for room 204">
+          <div class="tiles">
+            <p class="t free">101<small>Vacant</small></p><p class="t busy">102<small>Occupied</small></p><p class="t busy">103<small>Occupied</small></p><p class="t wait">104<small>Cleaning</small></p>
+            <p class="t busy">201<small>Occupied</small></p><p class="t free">202<small>Vacant</small></p><p class="t wait">203<small>Cleaning</small></p><p class="t busy now">204<small>Leaving</small></p>
+            <p class="t free">301<small>Vacant</small></p><p class="t busy">302<small>Occupied</small></p><p class="t busy">303<small>Occupied</small></p><p class="t free">304<small>Vacant</small></p>
+          </div>
+          <div class="side"><p class="side-h">Room 204</p><ul class="rows"><li><span>2 nights</span><span>4,400</span></li><li><span>Extra bed</span><span>500</span></li><li><span>GST</span><span>245</span></li></ul><p class="total"><span>Total</span><span>₹5,145</span></p></div>
+        </div>
+        <div class="board" data-for="laboratory" role="img" aria-label="Sample laboratory screen with twelve samples and the results for L-2040">
+          <div class="tiles">
+            <p class="t free">2034<small>Delivered</small></p><p class="t free">2035<small>Delivered</small></p><p class="t free">2036<small>Delivered</small></p><p class="t free">2037<small>Ready</small></p>
+            <p class="t free">2038<small>Ready</small></p><p class="t free">2039<small>Delivered</small></p><p class="t wait now">2040<small>To approve</small></p><p class="t busy">2041<small>Processing</small></p>
+            <p class="t busy">2042<small>Collected</small></p><p class="t busy">2043<small>Collected</small></p><p class="t busy">2044<small>Processing</small></p><p class="t wait">2045<small>To approve</small></p>
+          </div>
+          <div class="side"><p class="side-h">L-2040</p><ul class="rows"><li><span>Haemoglobin</span><span>13.8</span></li><li><span>Platelets</span><span>2.4</span></li><li><span>Cholesterol</span><span>172</span></li></ul><p class="total"><span>Status</span><span>Verified</span></p></div>
+        </div>
+        <figcaption>Illustration with sample data.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. Pricing -->
+  <section class="pricing" id="pricing">
+    <div class="wrap pricing-in">
+      <div>
+        <h2>₹499 for each business. Add up your own.</h2>
+        <p class="lead">One owner login opens all of them. Each business keeps its own staff, data and subscription.</p>
+        <ul class="picker">
+          <li data-item="Restaurant"><span>Restaurant</span><span class="step"><button type="button" data-d="-1" aria-label="Remove a restaurant">−</button><output aria-label="Restaurants">1</output><button type="button" data-d="1" aria-label="Add a restaurant">+</button></span></li>
+          <li data-item="Hotel"><span>Hotel</span><span class="step"><button type="button" data-d="-1" aria-label="Remove a hotel">−</button><output aria-label="Hotels">1</output><button type="button" data-d="1" aria-label="Add a hotel">+</button></span></li>
+          <li data-item="Laboratory"><span>Laboratory</span><span class="step"><button type="button" data-d="-1" aria-label="Remove a laboratory">−</button><output aria-label="Laboratories">0</output><button type="button" data-d="1" aria-label="Add a laboratory">+</button></span></li>
+        </ul>
+      </div>
+      <div class="bill-wrap">
+        <div class="bill bill-price">
+          <p class="bill-name">Your monthly bill</p>
+          <p class="bill-meta"><span>Scan2Plate</span><span id="count">2 businesses</span></p>
+          <ul class="rows" id="priceRows"><li><span>Restaurant ×1</span><span>499</span></li><li><span>Hotel ×1</span><span>499</span></li></ul>
+          <p class="total huge" aria-live="polite"><span>Total</span><span id="priceTotal">₹998</span></p>
+          <p class="bill-end">per month, GST included</p>
+          <a class="btn btn-full" href="https://scan2plate.com/my-businesses.html">Get started</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Coming soon -->
+  <section class="soon">
+    <div class="wrap soon-in">
+      <h2>Opening next</h2>
+      <p>Pick yours and we'll tell you when it's ready.</p>
+      <ul>
+        <li><a href="#demo" data-want="Hospital">Hospital</a></li>
+        <li><a href="#demo" data-want="Pharmacy">Pharmacy</a></li>
+        <li><a href="#demo" data-want="School or college">School or college</a></li>
+        <li><a href="#demo" data-want="Retail or clothing">Retail or clothing</a></li>
+        <li><a href="#demo" data-want="Photography studio">Photography studio</a></li>
+        <li><a href="#demo" data-want="Salon">Salon</a></li>
+        <li><a href="#demo" data-want="Gym">Gym</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Demo and questions -->
+  <section class="talk">
+    <div class="wrap talk-in">
+      <div id="demo" class="demo">
+        <h2>See it with your own menu, rooms or tests</h2>
+        <p>Leave your number and we'll call to set up a free demo. Or call us on <a href="tel:+919142579601">+91 91425 79601</a>.</p>
+        <form id="demoForm" novalidate autocomplete="off">
+          <p class="pv-note">Preview only: this form does not send or save anything.</p>
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Phone number<input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile" required></label>
+          <label>Your business
+            <select name="business" id="want">
+              <option value="Restaurant">Restaurant</option><option value="Hotel">Hotel</option><option value="Laboratory">Laboratory</option>
+              <optgroup label="Opening next"><option>Hospital</option><option>Pharmacy</option><option>School or college</option><option>Retail or clothing</option><option>Photography studio</option><option>Salon</option><option>Gym</option></optgroup>
+            </select>
+          </label>
+          <label>City<input name="city" autocomplete="address-level2"></label>
+          <button class="btn btn-full" type="submit">Request a free demo</button>
+          <p id="formMsg" class="msg" role="status"></p>
+          <p class="fine">We use these details only to contact you about Scan2Plate. See our <a href="https://scan2plate.com/privacy-policy">privacy policy</a>.</p>
+        </form>
+      </div>
+
+      <div id="faq" class="faq">
+        <h2>Questions owners ask</h2>
+        <details open><summary>Does every business need its own subscription?</summary><p>Yes. Each one is ₹499 a month, GST included. Three businesses come to ₹1,497 a month, all under one owner login.</p></details>
+        <details><summary>Can I use it on my phone?</summary><p>Yes. It works in the browser on a phone or tablet. Restaurants also have an Android billing app.</p></details>
+        <details><summary>Will it work with my printer and scanner?</summary><p>Billing screens accept scanned or typed barcodes, depending on how your scanner connects. Direct printing from a counter PC is still in development, so ask us about your printer model before you sign up.</p></details>
+        <details><summary>Can I see all my businesses in one report?</summary><p>Not yet. Each business has its own reports today, and a combined report is in development.</p></details>
+        <details><summary>When will the other business types open?</summary><p>We haven't set dates. Each one opens after it has been fully tested. Request a demo and we'll contact you when yours is ready.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Closing time: the shutter comes down as you scroll -->
+  <section class="close" aria-label="Get started"><div class="close-stage">
+    <p class="inside" aria-hidden="true">Last bill printed.</p>
+    <div class="shutter">
+      <h2>Day closed. Bills done.</h2>
+      <p>Open tomorrow with Scan2Plate for ₹499 a month.</p>
+      <a class="btn" href="https://scan2plate.com/my-businesses.html">Get started</a>
+      <i class="handle" aria-hidden="true"></i>
+    </div>
+  </div></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="mark">Scan<b>2</b>Plate</p>
+      <p><a href="tel:+919142579601">+91 91425 79601</a><br><a href="mailto:info@scan2plate.com">info@scan2plate.com</a></p>
+    </div>
+    <nav aria-label="Product"><a href="https://scan2plate.com/products/restaurant">Restaurant</a><a href="https://scan2plate.com/products/hotel">Hotel</a><a href="https://scan2plate.com/products/laboratory">Laboratory</a><a href="https://scan2plate.com/products">All products</a></nav>
+    <nav aria-label="Company"><a href="https://scan2plate.com/about">About</a><a href="https://scan2plate.com/contact">Contact</a><a href="https://scan2plate.com/download">Download the app</a><a href="https://scan2plate.com/customer-order.html">Order food</a></nav>
+    <nav aria-label="Legal"><a href="https://scan2plate.com/privacy-policy">Privacy policy</a><a href="https://scan2plate.com/terms-of-service">Terms of service</a><a href="https://scan2plate.com/refund-policy">Refund policy</a></nav>
+    <p class="legal">Design preview only. Not the official Scan2Plate website. Screens and figures are sample data.</p>
+  </div>
+</footer>
+<script src="js/board.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
